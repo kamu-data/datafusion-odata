@@ -9,10 +9,11 @@ workspace-default-features = "deny"
 # Find another ways to avoid duplication.
 skip-tree = [
     { name = "base64" },
-    { name = "getrandom" },   # TODO: const-random crate needs to update
     { name = "chrono-tz" },   # TODO: odata-params crate needs to update
+    { name = "getrandom" },   # TODO: const-random crate needs to update
     { name = "hashbrown" },
     { name = "itertools" },
+    { name = "parking_lot" }, # TODO: object_store crate needs to update
     { name = "num-bigint" },
     { name = "thiserror" },   # TODO: odata-params crate needs to update
     { name = "windows-sys" },
@@ -42,4 +43,11 @@ allow-org = { github = [] }
 
 [advisories]
 yanked = "deny"
-ignore = []
+unused-ignored-advisory = "deny"
+
+# TODO: Remove when patches are available
+ignore = [
+    # The chrono crate is unmaintained; all versions are affected.
+    # https://rustsec.org/advisories/RUSTSEC-2026-0543
+    "RUSTSEC-2026-0543",
+]

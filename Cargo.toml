@@ -1,6 +1,6 @@
 [package]
 name = "datafusion-odata"
-version = "55.0.0"
+version = "56.0.0"
 edition = "2024"
 repository = "https://github.com/kamu-data/datafusion-odata"
 description = "OData protocol adapter for Apache Datafusion"
